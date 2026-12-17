@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Enhance Pro - Photo & Video Enhancer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="web-app">
+    <!-- ==================== SCREEN 1: HOME ==================== -->
+    <section class="screen active" id="homeScreen">
+      <header class="top-nav">
+        <div class="brand-box">
+          <div class="brand-badge">▶✦</div>
+          <div>
+            <div class="brand-title-row">
+              <h1>AI Enhance Pro</h1>
+              <span class="tag-free">FREE</span>
+            </div>
+            <p class="brand-caption">Photo &amp; Video Enhancer</p>
+          </div>
+        </div>
+        <button class="icon-action" id="settingsBtn" title="Settings">⚙</button>
+      </header>
+
+      <div class="hero-card" id="heroBanner">
+        <div class="hero-text">
+          <h2>Enhance Photos &amp; Videos with AI</h2>
+          <div class="hero-badges">
+            <span>HD</span>
+            <span>4K</span>
+            <span>✦ AI</span>
+          </div>
+        </div>
+        <img
+          class="hero-img"
+          src="https://i.pinimg.com/736x/8f/d9/12/8fd912226986fe57d657fffa5d8b773b.jpg"
+          alt="AI Enhance Pro"
+        />
+      </div>
+
+      <div class="tools-grid">
+        <button class="tool-card theme-purple" data-action="photo">
+          <span class="tool-ico">📷</span>
+          <strong>Photo Enhancer</strong>
+          <small>Make photos clearer</small>
+        </button>
+
+        <button class="tool-card theme-cyan" data-action="video">
+          <span class="tool-ico">🎬</span>
+          <strong>Video Enhancer</strong>
+          <small>Improve video quality</small>
+        </button>
+
+        <button class="tool-card theme-green" data-action="upscale">
+          <span class="tool-ico">⬆</span>
+          <strong>AI Upscaler</strong>
+          <small>Increase resolution (HD / 4K)</small>
+        </button>
+
+        <button class="tool-card theme-amber" data-action="denoise">
+          <span class="tool-ico">🧹</span>
+          <strong>Denoise</strong>
+          <small>Remove blur &amp; noise</small>
+        </button>
+
+        <button class="tool-card theme-violet" data-action="compare">
+          <span class="tool-ico">◫</span>
+          <strong>Before / After</strong>
+          <small>Compare results</small>
+        </button>
+
+        <button class="tool-card theme-blue" data-action="files">
+          <span class="tool-ico">⬇</span>
+          <strong>My Files</strong>
+          <small>View enhanced files</small>
+        </button>
+      </div>
+
+      <nav class="bottom-bar">
+        <button class="bar-tab active" data-tab="home">🏠 <span>Home</span></button>
+        <button class="bar-tab" data-tab="photo">🖼 <span>Photo</span></button>
+        <button class="bar-tab" data-tab="video">🎞 <span>Video</span></button>
+        <button class="bar-tab" data-tab="files">🗂 <span>Files</span></button>
+      </nav>
+    </section>
+
+    <!-- ==================== SCREEN 2: ENHANCER ==================== -->
+    <section class="screen" id="enhancerScreen">
+      <header class="top-nav">
+        <button class="icon-action" id="backHomeBtn" title="Back">←</button>
+        <h2 id="editorTitle">Photo Enhancer</h2>
+        <button class="upload-btn" id="pickMediaBtn">+ Upload</button>
+      </header>
+
+      <div class="workspace-grid">
+        <div class="preview-col">
+          <div class="compare-area" id="compareStage">
+            <div class="drop-box" id="emptyDropzone">
+              <div class="drop-arrow">⬆</div>
+              <p>ចុចដើម្បីជ្រើសរើសរូបថត ឬវីដេអូ</p>
+              <span>គាំទ្រ JPG, PNG, MP4, WebM</span>
+            </div>
+
+            <button class="change-btn" id="reuploadChip" hidden>+ ប្តូររូប/វីដេអូ</button>
+
+            <div class="layer after-layer">
+              <img id="afterImg" hidden alt="After" />
+              <video id="afterVideo" hidden playsinline></video>
+              <span class="chip chip-after" id="afterTag" hidden>After (FHD)</span>
+            </div>
+
+            <div class="layer before-layer" id="beforeLayer">
+              <img id="beforeImg" hidden alt="Before" />
+              <video id="beforeVideo" hidden muted playsinline></video>
+              <span class="chip chip-before" id="beforeTag" hidden>Before</span>
+            </div>
+
+            <div class="split-line" id="dividerBar" hidden>
+              <div class="split-handle">&lt;&gt;</div>
+            </div>
+          </div>
+
+          <div class="media-bar" id="videoBar" hidden>
+            <button class="m-btn" id="playPauseBtn">▶</button>
+            <span class="m-time" id="vTime">00:00/00:00</span>
+            <input type="range" id="vSeek" min="0" max="100" value="0" />
+            <button class="m-btn" id="muteBtn" title="Mute/Unmute">🔊</button>
+          </div>
+        </div>
+
+        <div class="panel-col">
+          <div class="notice-box" id="statusBanner" hidden></div>
+
+          <div class="quality-row">
+            <button class="q-btn" data-res="HD" data-px="720">
+              <strong>HD</strong>
+              <span>720p</span>
+            </button>
+            <button class="q-btn active" data-res="FHD" data-px="1080">
+              <strong>FHD</strong>
+              <span>1080p</span>
+            </button>
+            <button class="q-btn" data-res="2K" data-px="1440">
+              <strong>2K</strong>
+              <span>1440p</span>
+            </button>
+            <button class="q-btn" data-res="4K" data-px="2160">
+              <strong>4K</strong>
+              <span>2160p</span>
+            </button>
+          </div>
+
+          <button class="primary-enhance-btn" id="enhanceNowBtn">
+            <span>✦</span>
+            <span>Enhance Now</span>
+          </button>
+
+          <div class="done-text" id="completeMsg" hidden>
+            <span class="done-check">✓</span>
+            <span>Enhancement Complete!</span>
+          </div>
+
+          <div class="action-row">
+            <button class="secondary-btn" id="tryAgainBtn">
+              <span>↻</span>
+              <span>Try Again</span>
+            </button>
+            <button class="primary-save-btn" id="saveResBtn">
+              <span>⬇</span>
+              <span id="saveResLabel">Save (FHD)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: MY FILES ==================== -->
+    <section class="screen" id="filesScreen">
+      <header class="top-nav">
+        <button class="icon-action" id="filesBackBtn" title="Back">←</button>
+        <h2>My Files</h2>
+        <span></span>
+      </header>
+
+      <div class="files-container" id="filesList">
+        <p class="files-empty-msg">មិនទាន់មានឯកសារដែលបាន Save នៅឡើយទេ។</p>
+      </div>
+
+      <nav class="bottom-bar">
+        <button class="bar-tab" data-tab="home">🏠 <span>Home</span></button>
+        <button class="bar-tab" data-tab="photo">🖼 <span>Photo</span></button>
+        <button class="bar-tab" data-tab="video">🎞 <span>Video</span></button>
+        <button class="bar-tab active" data-tab="files">🗂 <span>Files</span></button>
+      </nav>
+    </section>
+
+    <input type="file" id="mediaInput" accept="image/*,video/*" hidden />
+  </div>
+
+  <!-- Hidden SVG Sharpen Filter -->
+  <svg width="0" height="0" style="position: absolute;">
+    <defs>
+      <filter id="ai-sharpen">
+        <feConvolveMatrix
+          order="3"
+          preserveAlpha="true"
+          kernelMatrix="0 -1 0 -1 5 -1 0 -1 0"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
